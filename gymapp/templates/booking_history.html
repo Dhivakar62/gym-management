@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Booking History</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Package</th>
+      <th>Booking Date</th>
+      <th>Amount Paid</th>
+      <th>Payment Type</th>
+      <th>Payment Status</th>
+      <th>Approved</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for book in bookings %}
+    <tr>
+      <td>{{ book.package.title }}</td>
+      <td>{{ book.booking_date|date:"d M Y, H:i" }}</td>
+      <td>
+        {% with book.payment_records.first as payment %}
+          {% if payment %}₹{{ payment.amount_paid }}{% else %}—{% endif %}
+        {% endwith %}
+      </td>
+      <td>
+        {% with book.payment_records.first as payment %}
+          {{ payment.payment_type|default:"—" }}
+        {% endwith %}
+      </td>
+      <td>
+        {% with book.payment_records.first as payment %}
+          {% if payment %}
+            <span class="badge {% if payment.is_paid %}bg-success{% else %}bg-warning text-dark{% endif %}">
+              {{ payment.payment_status }}
+            </span>
+          {% else %}—{% endif %}
+        {% endwith %}
+      </td>
+      <td>{{ book.admin_approved|yesno:"✅ Yes,⏳ Pending" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="text-center text-muted">No bookings yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

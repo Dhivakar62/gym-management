@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card mb-3">
+  {% if package.photo %}
+    <img src="{{ package.photo.url }}" class="card-img-top" alt="Package Photo" style="height:300px; object-fit:cover;">
+  {% endif %}
+  <div class="card-body">
+    <h2 class="card-title">{{ package.title }}</h2>
+    <h5>Type: {{ package.type }}</h5>
+    <h5>Duration: {{ package.duration }}</h5>
+    <h5>Price: ₹{{ package.price }}</h5>
+    <p class="card-text mt-3">{{ package.description|linebreaks }}</p>
+
+    {% if user.is_authenticated %}
+      <a href="{% url 'book_package' package.id %}" class="btn btn-success">Book This Package</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-primary">Login to Book</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

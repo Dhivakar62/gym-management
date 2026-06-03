@@ -1,0 +1,32 @@
+# ─── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# ─── Virtual environments ─────────────────────────────────────
+venv/
+env/
+.venv/
+
+# ─── Django ───────────────────────────────────────────────────
+*.sqlite3
+.env
+.env.*
+!.env.example
+staticfiles/
+media/
+!media/.gitkeep
+local_settings.py
+
+# ─── OS & Editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ─── Testing ──────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
